@@ -3,83 +3,159 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Västsvenska tak- och fasadrapporten 2026 – Öppet SCB-dataset | Göta Fasadvård AB</title>
-  <meta name="description" content="Öppet SCB 2025-dataset (BO0104T02 & BO0104T04) över småhus och BRF byggda 1961–1990 i 26 kommuner i Västra Götaland och Halland från Göta Fasadvård AB.">
+  <title>Västsvenska tak- och fasadrapporten 2026 | Göta Fasadvård</title>
+  <meta name="description" content="Öppet SCB 2025-dataset (BO0104T02 & BO0104T04) över småhus och BRF byggda 1961–1990 i 26 kommuner i Västra Götaland och Halland med 2026 års ROT-prisguider.">
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; color: #1E293B; background: #F8FAFC; margin: 0; line-height: 1.65; }
-    main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 64px; }
-    h1 { color: #12135B; font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.25; margin-bottom: 12px; text-wrap: balance; }
-    h2 { color: #12135B; font-size: 1.35rem; margin-top: 40px; margin-bottom: 10px; }
-    p { max-width: 68ch; color: #1E293B; }
+    body { font-family: system-ui, -apple-system, sans-serif; color: #1E293B; background: #F8FAFC; margin: 0; line-height: 1.65; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    header { background: #FFFFFF; border-bottom: 1px solid #CBD5E1; }
+    .site-bar { max-width: 1040px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+    .brand-link { color: #12135B; font-weight: 700; text-decoration: none; }
+    .brand-link:hover, .brand-link:focus-visible { text-decoration: underline; }
+    .header-meta { color: #475569; }
+    main { max-width: 1040px; margin: 0 auto; padding: clamp(32px, 5vw, 48px) 20px 48px; }
+    h1 { color: #12135B; font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.25; margin-top: 0; margin-bottom: 12px; text-wrap: balance; }
+    h2 { color: #12135B; font-size: 1.35rem; margin-top: 40px; margin-bottom: 10px; text-wrap: balance; }
+    h3 { color: #12135B; font-size: 1.12rem; margin-top: 0; margin-bottom: 8px; text-wrap: balance; }
+    p, li { color: #1E293B; text-wrap: pretty; }
+    p { max-width: 68ch; }
     a { color: #0B4F8A; font-weight: 600; }
     .card { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 12px; padding: 24px; margin-top: 24px; }
-    .table-wrap { overflow-x: auto; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 12px; margin-top: 16px; }
-    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.95rem; }
-    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #E2E8F0; }
-    th { background: #12135B; color: #FFFFFF; font-weight: 600; }
-    tr:nth-child(even) td { background: #F8FAFC; }
-    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #CBD5E1; color: #475569; font-size: 0.92rem; }
+    .card h2 { margin-top: 0; }
+    .card p { max-width: none; margin-bottom: 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; margin-top: 16px; }
+    .grid-2 .card { margin-top: 0; min-width: 0; }
+    .guide-list { margin: 12px 0 0; padding-left: 20px; color: #1E293B; }
+    .guide-list li { margin-bottom: 8px; }
+    .table-wrap { overflow: auto; max-inline-size: 100%; max-block-size: min(620px, 80vh); background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 12px; margin-top: 16px; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+    thead { position: sticky; inset-block-start: 0; z-index: 2; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #E2E8F0; white-space: nowrap; }
+    thead th { background: #12135B; color: #FFFFFF; font-weight: 600; }
+    thead th:first-child { position: sticky; inset-inline-start: 0; z-index: 3; }
+    tbody th { position: sticky; inset-inline-start: 0; z-index: 1; background: #FFFFFF; font-weight: 600; color: #12135B; }
+    tbody tr:nth-child(even) td, tbody tr:nth-child(even) th { background: #F8FAFC; }
+    footer { background: #12135B; color: #E2E8F0; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+    .footer-inner { max-width: 1040px; margin: 0 auto; padding: 32px 20px; display: flex; flex-direction: column; gap: 16px; }
+    .gota-footer-logo-img { display: block; width: 170px; height: auto; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 12px 20px; list-style: none; margin: 0; padding: 0; }
+    .footer-links a { color: #FFFFFF; text-decoration: underline; display: inline-flex; align-items: center; min-height: 32px; }
+    .footer-copy { margin: 0; color: #E2E8F0; max-width: none; }
+    @media (pointer: coarse) {
+      .footer-links a { min-height: 44px; }
+    }
   </style>
 </head>
 <body>
+  <header>
+    <div class="site-bar">
+      <a class="brand-link" href="https://gotafasadvard.se/" aria-label="Göta Fasadvård AB startsida">Göta Fasadvård AB</a>
+      <span class="header-meta">Öppet SCB 2025-dataset (CC BY 4.0) · Org.nr 559309-2934</span>
+    </div>
+  </header>
+
   <main>
     <h1>Västsvenska tak- och fasadrapporten 2026 – öppet SCB-dataset för 26 kommuner</h1>
-    <p>Den här datasidan sammanställer offentlig bostadsstatistik från SCB (tabell <code>BO0104T02</code> och <code>BO0104T04</code> för år 2025) över småhus och bostadsrätter byggda 1961–1990 i Västra Götaland och Halland. Sammanställningen förvaltas av <a href="https://gotafasadvard.se/">Göta Fasadvård AB</a> (org.nr 559309-2934) i Kungsbacka och Göteborg.</p>
+    <p>Den här datasidan sammanställer offentlig bostadsstatistik från SCB (tabell <code>BO0104T02</code> och <code>BO0104T04</code> för år 2025) över småhus och bostadsrätter byggda 1961–1990 i Västra Götaland och Halland. Allt underlag är fritt att granska. Sammanställningen förvaltas på <a href="https://gotafasadvard.se/">gotafasadvard.se</a> av våra besiktningsmän i Kungsbacka och Depå Göteborg.</p>
 
     <div class="card">
       <h2>Läs hela analysen och hämta rådata</h2>
-      <p>Hela rapporten med metodbeskrivning, felkällor och fältiakttagelser från takbesiktningar finns i primärartikeln <a href="https://gotafasadvard.se/blogg/vastsvenska-tak-och-fasadrapporten-2026/">Västsvenska tak- och fasadrapporten 2026</a>. För fastighetsägare finns även vår <a href="https://gotafasadvard.se/priser-rot-kalkylator/">ROT-kalkylator för tak- och fasadarbeten</a> och ett utskriftsvänligt <a href="https://gotafasadvard.se/brf-takvard-fasadvard/#rondprotokoll">A4-rondprotokoll för BRF och samfälligheter</a>.</p>
+      <p>Hela rapporten med metodbeskrivning och fältiakttagelser från västsvenska takbesiktningar finns i primärartikeln <a href="https://gotafasadvard.se/blogg/vastsvenska-tak-och-fasadrapporten-2026/">Västsvenska tak- och fasadrapporten 2026</a>. Samtliga CSV- och JSON-filer får citeras fritt med källhänvisning. Inför vårens budgetering delar vi även vår <a href="https://gotafasadvard.se/priser-rot-kalkylator/">öppna ROT-kalkylator på gotafasadvard.se</a> jämte ett utskriftsvänligt <a href="https://gotafasadvard.se/brf-takvard-fasadvard/#rondprotokoll">A4-rondprotokoll för BRF och samfälligheter</a>.</p>
     </div>
 
-    <h2>Kommunöversikt enligt SCB 2025 och SMHI normalperiod 1991–2020</h2>
-    <div class="table-wrap" role="region" aria-label="Kommunöversikt SCB 2025" tabindex="0">
+    <h2 id="scb-table-heading">Kommunöversikt enligt SCB 2025 och SMHI normalperiod 1991–2020</h2>
+    <p>De 26 kommunerna rymmer 319 698 småhus. Hela 143 005 av husen är byggda åren 1961–1990 (44,7 %), utöver 16 242 småhus i bostadsrättsform. Offentlig statistik visar ursprungligt byggår och anger inte vilka fastighetsägare som redan har lagt nytt tak eller målat om fasaden.</p>
+    <div class="table-wrap" role="region" aria-labelledby="scb-table-heading" tabindex="0">
       <table>
         <thead>
           <tr>
-            <th>Kommun</th>
-            <th>Småhus totalt</th>
-            <th>Byggda 1961–1990</th>
-            <th>Andel 1961–1990</th>
-            <th>BRF-småhus</th>
-            <th>Årsnederbörd</th>
-            <th>Nollgenomgångar/år</th>
-            <th>Lägesprofil</th>
+            <th scope="col">Kommun</th>
+            <th scope="col">Småhus totalt</th>
+            <th scope="col">Byggda 1961–1990</th>
+            <th scope="col">Andel 1961–1990</th>
+            <th scope="col">BRF-småhus</th>
+            <th scope="col">Årsnederbörd</th>
+            <th scope="col">Nollgenomgångar/år</th>
+            <th scope="col">Lägesprofil</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>Mölndal</td><td>13 591</td><td>6 877</td><td><strong>50,6 %</strong></td><td>1 136</td><td>860 mm</td><td>50</td><td>Inland / dalgång</td></tr>
-<tr><td>Halmstad</td><td>23 966</td><td>11 983</td><td><strong>50,0 %</strong></td><td>1 848</td><td>880 mm</td><td>44</td><td>Kust (Kattegatt)</td></tr>
-<tr><td>Lerum</td><td>12 926</td><td>6 389</td><td><strong>49,4 %</strong></td><td>626</td><td>910 mm</td><td>56</td><td>Inland / skogsdal</td></tr>
-<tr><td>Stenungsund</td><td>7 743</td><td>3 700</td><td><strong>47,8 %</strong></td><td>607</td><td>840 mm</td><td>48</td><td>Kust / fjordläge</td></tr>
-<tr><td>Vänersborg</td><td>9 600</td><td>4 576</td><td><strong>47,7 %</strong></td><td>552</td><td>790 mm</td><td>59</td><td>Inland (Vänern)</td></tr>
-<tr><td>Alingsås</td><td>10 407</td><td>4 917</td><td><strong>47,2 %</strong></td><td>927</td><td>890 mm</td><td>58</td><td>Inland / sjöplatå</td></tr>
-<tr><td>Trollhättan</td><td>11 228</td><td>5 247</td><td><strong>46,7 %</strong></td><td>581</td><td>810 mm</td><td>58</td><td>Inland / älvdal</td></tr>
-<tr><td>Orust</td><td>5 926</td><td>2 757</td><td><strong>46,5 %</strong></td><td>159</td><td>810 mm</td><td>46</td><td>Kust / skärgård</td></tr>
-<tr><td>Borås</td><td>20 518</td><td>9 321</td><td><strong>45,4 %</strong></td><td>447</td><td>1 080 mm</td><td>64</td><td>Inland / högland</td></tr>
-<tr><td>Lilla Edet</td><td>4 629</td><td>2 061</td><td><strong>44,5 %</strong></td><td>215</td><td>880 mm</td><td>57</td><td>Inland / älvdal</td></tr>
-<tr><td>Svenljunga</td><td>4 044</td><td>1 794</td><td><strong>44,4 %</strong></td><td>39</td><td>1 010 mm</td><td>63</td><td>Inland / skog</td></tr>
-<tr><td>Uddevalla</td><td>12 099</td><td>5 355</td><td><strong>44,3 %</strong></td><td>582</td><td>890 mm</td><td>53</td><td>Kust / fjordläge</td></tr>
-<tr><td>Göteborg</td><td>54 778</td><td>24 216</td><td><strong>44,2 %</strong></td><td>3 289</td><td>850 mm</td><td>48</td><td>Kust & älvdal</td></tr>
-<tr><td>Öckerö</td><td>4 352</td><td>1 921</td><td><strong>44,1 %</strong></td><td>70</td><td>740 mm</td><td>41</td><td>Yttre skärgård</td></tr>
-<tr><td>Partille</td><td>7 304</td><td>3 204</td><td><strong>43,9 %</strong></td><td>302</td><td>890 mm</td><td>52</td><td>Inland / dalgång</td></tr>
-<tr><td>Kungsbacka</td><td>25 220</td><td>11 056</td><td><strong>43,8 %</strong></td><td>954</td><td>830 mm</td><td>46</td><td>Kust & fjord</td></tr>
-<tr><td>Ale</td><td>8 519</td><td>3 697</td><td><strong>43,4 %</strong></td><td>522</td><td>870 mm</td><td>54</td><td>Inland / älvdal</td></tr>
-<tr><td>Bollebygd</td><td>2 885</td><td>1 246</td><td><strong>43,2 %</strong></td><td>49</td><td>990 mm</td><td>62</td><td>Inland / skog</td></tr>
-<tr><td>Härryda</td><td>11 138</td><td>4 789</td><td><strong>43,0 %</strong></td><td>483</td><td>980 mm</td><td>61</td><td>Inland / platå</td></tr>
-<tr><td>Hylte</td><td>3 592</td><td>1 516</td><td><strong>42,2 %</strong></td><td>20</td><td>1 050 mm</td><td>66</td><td>Inland / högland</td></tr>
-<tr><td>Kungälv</td><td>12 910</td><td>5 412</td><td><strong>41,9 %</strong></td><td>1 462</td><td>820 mm</td><td>49</td><td>Kust & älvdal</td></tr>
-<tr><td>Falkenberg</td><td>13 191</td><td>5 389</td><td><strong>40,9 %</strong></td><td>361</td><td>860 mm</td><td>45</td><td>Kust (Kattegatt)</td></tr>
-<tr><td>Vårgårda</td><td>3 690</td><td>1 491</td><td><strong>40,4 %</strong></td><td>239</td><td>870 mm</td><td>60</td><td>Inland / slätt</td></tr>
-<tr><td>Varberg</td><td>17 203</td><td>6 938</td><td><strong>40,3 %</strong></td><td>376</td><td>820 mm</td><td>43</td><td>Kust (Kattegatt)</td></tr>
-<tr><td>Mark</td><td>11 015</td><td>4 421</td><td><strong>40,1 %</strong></td><td>232</td><td>960 mm</td><td>59</td><td>Inland / dalgång</td></tr>
-<tr><td>Ulricehamn</td><td>7 224</td><td>2 732</td><td><strong>37,8 %</strong></td><td>164</td><td>930 mm</td><td>68</td><td>Inland / högland</td></tr>
+          <tr><th scope="row">Mölndal</th><td>13 591</td><td>6 877</td><td><strong>50,6 %</strong></td><td>1 136</td><td>860 mm</td><td>50</td><td>Inland / dalgång</td></tr>
+          <tr><th scope="row">Halmstad</th><td>23 966</td><td>11 983</td><td><strong>50,0 %</strong></td><td>1 848</td><td>880 mm</td><td>44</td><td>Kust (Kattegatt)</td></tr>
+          <tr><th scope="row">Lerum</th><td>12 926</td><td>6 389</td><td><strong>49,4 %</strong></td><td>626</td><td>910 mm</td><td>56</td><td>Inland / skogsdal</td></tr>
+          <tr><th scope="row">Stenungsund</th><td>7 743</td><td>3 700</td><td><strong>47,8 %</strong></td><td>607</td><td>840 mm</td><td>48</td><td>Kust / fjordläge</td></tr>
+          <tr><th scope="row">Vänersborg</th><td>9 600</td><td>4 576</td><td><strong>47,7 %</strong></td><td>552</td><td>790 mm</td><td>59</td><td>Inland (Vänern)</td></tr>
+          <tr><th scope="row">Alingsås</th><td>10 407</td><td>4 917</td><td><strong>47,2 %</strong></td><td>927</td><td>890 mm</td><td>58</td><td>Inland / sjöplatå</td></tr>
+          <tr><th scope="row">Trollhättan</th><td>11 228</td><td>5 247</td><td><strong>46,7 %</strong></td><td>581</td><td>810 mm</td><td>58</td><td>Inland / älvdal</td></tr>
+          <tr><th scope="row">Orust</th><td>5 926</td><td>2 757</td><td><strong>46,5 %</strong></td><td>159</td><td>810 mm</td><td>46</td><td>Kust / skärgård</td></tr>
+          <tr><th scope="row">Borås</th><td>20 518</td><td>9 321</td><td><strong>45,4 %</strong></td><td>447</td><td>1 080 mm</td><td>64</td><td>Inland / högland</td></tr>
+          <tr><th scope="row">Lilla Edet</th><td>4 629</td><td>2 061</td><td><strong>44,5 %</strong></td><td>215</td><td>880 mm</td><td>57</td><td>Inland / älvdal</td></tr>
+          <tr><th scope="row">Svenljunga</th><td>4 044</td><td>1 794</td><td><strong>44,4 %</strong></td><td>39</td><td>1 010 mm</td><td>63</td><td>Inland / skog</td></tr>
+          <tr><th scope="row">Uddevalla</th><td>12 099</td><td>5 355</td><td><strong>44,3 %</strong></td><td>582</td><td>890 mm</td><td>53</td><td>Kust / fjordläge</td></tr>
+          <tr><th scope="row">Göteborg</th><td>54 778</td><td>24 216</td><td><strong>44,2 %</strong></td><td>3 289</td><td>850 mm</td><td>48</td><td>Kust &amp; älvdal</td></tr>
+          <tr><th scope="row">Öckerö</th><td>4 352</td><td>1 921</td><td><strong>44,1 %</strong></td><td>70</td><td>740 mm</td><td>41</td><td>Yttre skärgård</td></tr>
+          <tr><th scope="row">Partille</th><td>7 304</td><td>3 204</td><td><strong>43,9 %</strong></td><td>302</td><td>890 mm</td><td>52</td><td>Inland / dalgång</td></tr>
+          <tr><th scope="row">Kungsbacka</th><td>25 220</td><td>11 056</td><td><strong>43,8 %</strong></td><td>954</td><td>830 mm</td><td>46</td><td>Kust &amp; fjord</td></tr>
+          <tr><th scope="row">Ale</th><td>8 519</td><td>3 697</td><td><strong>43,4 %</strong></td><td>522</td><td>870 mm</td><td>54</td><td>Inland / älvdal</td></tr>
+          <tr><th scope="row">Bollebygd</th><td>2 885</td><td>1 246</td><td><strong>43,2 %</strong></td><td>49</td><td>990 mm</td><td>62</td><td>Inland / skog</td></tr>
+          <tr><th scope="row">Härryda</th><td>11 138</td><td>4 789</td><td><strong>43,0 %</strong></td><td>483</td><td>980 mm</td><td>61</td><td>Inland / platå</td></tr>
+          <tr><th scope="row">Hylte</th><td>3 592</td><td>1 516</td><td><strong>42,2 %</strong></td><td>20</td><td>1 050 mm</td><td>66</td><td>Inland / högland</td></tr>
+          <tr><th scope="row">Kungälv</th><td>12 910</td><td>5 412</td><td><strong>41,9 %</strong></td><td>1 462</td><td>820 mm</td><td>49</td><td>Kust &amp; älvdal</td></tr>
+          <tr><th scope="row">Falkenberg</th><td>13 191</td><td>5 389</td><td><strong>40,9 %</strong></td><td>361</td><td>860 mm</td><td>45</td><td>Kust (Kattegatt)</td></tr>
+          <tr><th scope="row">Vårgårda</th><td>3 690</td><td>1 491</td><td><strong>40,4 %</strong></td><td>239</td><td>870 mm</td><td>60</td><td>Inland / slätt</td></tr>
+          <tr><th scope="row">Varberg</th><td>17 203</td><td>6 938</td><td><strong>40,3 %</strong></td><td>376</td><td>820 mm</td><td>43</td><td>Kust (Kattegatt)</td></tr>
+          <tr><th scope="row">Mark</th><td>11 015</td><td>4 421</td><td><strong>40,1 %</strong></td><td>232</td><td>960 mm</td><td>59</td><td>Inland / dalgång</td></tr>
+          <tr><th scope="row">Ulricehamn</th><td>7 224</td><td>2 732</td><td><strong>37,8 %</strong></td><td>164</td><td>930 mm</td><td>68</td><td>Inland / högland</td></tr>
         </tbody>
       </table>
     </div>
 
-    <footer>
-      Utgivare: Göta Fasadvård AB (org.nr 559309-2934, F-skatt) · Huvudkontor: Kabelgatan 2E, 434 37 Kungsbacka · Depå Göteborg: Rustmästaregatan 5, 415 28 Göteborg · Tel: 010-516 41 43 · Licens: CC BY 4.0.
-    </footer>
+    <h2>Fördjupade 2026-prisguider och tekniska fackguider</h2>
+    <p>Våra öppna 2026-guider visar arbetsandel och pris efter 30 % ROT-avdrag för 150 m². Taktvätt kostar 13 140 – 14 230 kr och takmålning 23 560 – 28 050 kr efter ROT. Fasadtvätt ligger på 9 730 – 12 980 kr medan utvändig fasadmålning ligger på 36 480 – 45 600 kr. Vid takmålning lämnar vi upp till 10 års skriftlig garanti förutsatt årlig algbehandling.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Priskalkyler per kvadratmeter 2026</h3>
+        <ul class="guide-list">
+          <li>Pristabell för betongtak finns på <a href="https://gotafasadvard.se/blogg/takmalning-pris/">gotafasadvard.se/blogg/takmalning-pris/</a>.</li>
+          <li>Rostskydd och arbetsandel för plåt redovisas i <a href="https://gotafasadvard.se/blogg/mala-plattak-pris/">kostnadsjämförelse för målning av plåttak</a>.</li>
+          <li>Riktpriser för skonsam lågtryckstvätt finns på <a href="https://gotafasadvard.se/blogg/fasadtvatt-pris/">gotafasadvard.se/blogg/fasadtvatt-pris/</a>.</li>
+          <li>Ställning, skrapning och täckfärg beräknas på <a href="https://gotafasadvard.se/blogg/fasadmalning-pris-per-kvm/">gotafasadvard.se/blogg/fasadmalning-pris-per-kvm/</a>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Teknisk metodik och besiktning</h3>
+        <ul class="guide-list">
+          <li>Handskrapning utan högtryck beskrivs i guiden om <a href="https://gotafasadvard.se/blogg/mossborttagning-tak/">mekanisk borttagning av mossa på villatak</a>.</li>
+          <li>Kontroll av pannfalsar och underlagspapp visas på <a href="https://gotafasadvard.se/blogg/ta-bort-mossa-pa-tak/">gotafasadvard.se/blogg/ta-bort-mossa-pa-tak/</a>.</li>
+          <li>Spordödande skydd och primer genomgås på <a href="https://gotafasadvard.se/blogg/takbehandling/">gotafasadvard.se/blogg/takbehandling/</a>.</li>
+          <li>Underarbete och två lager akrylat förklaras på <a href="https://gotafasadvard.se/blogg/mala-betongpannor/">gotafasadvard.se/blogg/mala-betongpannor/</a>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Verifierade företagsprofiler och drönardokumentation</h2>
+    <div class="card">
+      <p>Depå Göteborg presenteras på <a href="https://thatsup.se/goteborg/lokal-tjanst/gota-fasadvard-goteborg">Göta Fasadvård Göteborg på Thatsup</a> (Rustmästaregatan 5, 415 28 Göteborg). Huvudkontoret finns listat på <a href="https://thatsup.se/kungsbacka/lokal-tjanst/gota-fasadvard-kungsbacka">Göta Fasadvård Kungsbacka på Thatsup</a> (Kabelgatan 2E, 434 37 Kungsbacka) med aktuella kontaktvägar och öppettider. Filmad drönardokumentation från utförda tak- och fasaduppdrag i hela regionen publiceras löpande på vår officiella kanal <a href="https://www.youtube.com/@gotafasadvard">@gotafasadvard på YouTube</a>.</p>
+    </div>
   </main>
+
+  <footer>
+    <div class="footer-inner">
+      <picture class="gota-footer-logo-pic">
+        <source type="image/avif" srcset="https://gotafasadvard.se/wp-content/uploads/2026/11/gota-logo-vit.avif">
+        <source type="image/webp" srcset="https://gotafasadvard.se/wp-content/uploads/2026/11/gota-logo-vit.webp">
+        <img src="https://gotafasadvard.se/wp-content/uploads/2026/11/gota-logo-vit.png" alt="Göta Fasadvård AB – tak- och fasadvård i Västsverige" width="567" height="137" loading="lazy" decoding="async" class="gota-footer-logo-img">
+      </picture>
+      <ul class="footer-links">
+        <li><a href="https://gotafasadvard.se/sitemap/">Alla 26 serviceorter på gotafasadvard.se</a></li>
+        <li><a href="https://www.youtube.com/@gotafasadvard">YouTube (@gotafasadvard)</a></li>
+        <li><a href="https://www.google.com/maps/place/?q=place_id:ChIJhzh1GbDpT0YRfdkxeUueADA">Google Maps Kungsbacka</a></li>
+        <li><a href="https://www.facebook.com/gotafasadvard">Facebook</a></li>
+        <li><a href="https://www.instagram.com/gotafasadvard/">Instagram</a></li>
+      </ul>
+      <p class="footer-copy">© 2026 Göta Fasadvård AB (org.nr 559309-2934, F-skatt) · Huvudkontor: Kabelgatan 2E, 434 37 Kungsbacka · Depå Göteborg: Rustmästaregatan 5, 415 28 Göteborg · Tel: 010-516 41 43 · Licens: CC BY 4.0.</p>
+    </div>
+  </footer>
 </body>
 </html>

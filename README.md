@@ -12,7 +12,7 @@ Siffrorna bygger på Statistiska centralbyråns bostadsregister för 2025 (`BO01
 
 3. `src/rot_kalkylator_2026.js` är en fristående ES-modul för 30 % ROT-avdrag upp till `50 000 kr` per delägare.
 
-4. `docs/index.html` visar hela den kompletta 26-kommunerstabellen som statisk HTML-översikt för GitHub Pages.
+4. `docs/index.html` visar hela den kompletta 26-kommunerstabellen live på **[GitHub Pages: Västsvenska tak- och fasadrapporten 2026](https://gotafasadvard.github.io/vastsvenska-tak-och-fasadrapporten-2026/)**.
 
 ## Sex kommuner i topp efter andel småhus byggda 1961–1990
 

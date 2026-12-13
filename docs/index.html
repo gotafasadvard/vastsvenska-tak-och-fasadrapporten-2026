@@ -4,7 +4,67 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Västsvenska tak- och fasadrapporten 2026 | Göta Fasadvård</title>
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="description" content="Öppet SCB 2025-dataset (BO0104T02 & BO0104T04) över småhus och BRF byggda 1961–1990 i 26 kommuner i Västra Götaland och Halland med 2026 års ROT-prisguider.">
+  <link rel="canonical" href="https://gotafasadvard.github.io/vastsvenska-tak-och-fasadrapporten-2026/">
+  <link rel="icon" href="https://gotafasadvard.se/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="96x96" href="https://gotafasadvard.se/wp-content/uploads/2026/11/gota-favicon-96x96.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "@id": "https://gotafasadvard.github.io/vastsvenska-tak-och-fasadrapporten-2026/#dataset",
+    "name": "Västsvenska tak- och fasadrapporten 2026 – öppet SCB 2025-dataset för 26 kommuner",
+    "description": "Öppet dataset över småhus och bostadsrätter byggda 1961–1990 i 26 kommuner i Västra Götaland och Halland, sammanställt från SCB:s bostadsregister 2025 (BO0104T02 och BO0104T04) och SMHI normalperiod 1991–2020.",
+    "url": "https://gotafasadvard.github.io/vastsvenska-tak-och-fasadrapporten-2026/",
+    "sameAs": "https://gotafasadvard.se/blogg/vastsvenska-tak-och-fasadrapporten-2026/",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "isAccessibleForFree": true,
+    "inLanguage": "sv-SE",
+    "temporalCoverage": "1961/2025",
+    "spatialCoverage": {
+      "@type": "Place",
+      "name": "Västra Götalands län och Hallands län, Sverige"
+    },
+    "creator": {
+      "@type": "Organization",
+      "name": "Göta Fasadvård AB",
+      "url": "https://gotafasadvard.se/",
+      "taxID": "559309-2934",
+      "vatID": "SE559309293401",
+      "iso6523Code": "0007:5593092934"
+    },
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://raw.githubusercontent.com/gotafasadvard/vastsvenska-tak-och-fasadrapporten-2026/main/data/scb_2025_smahus_brf_26_kommuner.csv"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://raw.githubusercontent.com/gotafasadvard/vastsvenska-tak-och-fasadrapporten-2026/main/data/scb_2025_smahus_brf_26_kommuner.json"
+      }
+    ],
+    "variableMeasured": [
+      "Småhus totalt 2025",
+      "Småhus byggda 1961–1990",
+      "Andel småhus byggda 1961–1990 (%)",
+      "BRF-småhus 2025",
+      "Årsnederbörd SMHI 1991–2020 (mm)",
+      "Nollgenomgångar per år"
+    ],
+    "keywords": [
+      "SCB BO0104T02",
+      "SCB BO0104T04",
+      "småhus 1961-1990",
+      "Västra Götaland",
+      "Halland",
+      "takunderhåll",
+      "fasadunderhåll"
+    ]
+  }
+  </script>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; color: #1E293B; background: #F8FAFC; margin: 0; line-height: 1.65; overflow-wrap: break-word; }
     :where(a, code) { overflow-wrap: anywhere; }
@@ -60,11 +120,11 @@
 
     <div class="card">
       <h2>Läs hela analysen och hämta rådata</h2>
-      <p>Hela rapporten med metodbeskrivning och fältiakttagelser från västsvenska takbesiktningar finns i primärartikeln <a href="https://gotafasadvard.se/blogg/vastsvenska-tak-och-fasadrapporten-2026/">Västsvenska tak- och fasadrapporten 2026</a>. Samtliga CSV- och JSON-filer får citeras fritt med källhänvisning. Inför vårens budgetering delar vi även vår <a href="https://gotafasadvard.se/priser-rot-kalkylator/">öppna ROT-kalkylator på gotafasadvard.se</a> jämte ett utskriftsvänligt <a href="https://gotafasadvard.se/brf-takvard-fasadvard/#rondprotokoll">A4-rondprotokoll för BRF och samfälligheter</a>.</p>
+      <p>Hela rapporten med metodbeskrivning och fältiakttagelser från västsvenska takbesiktningar finns i primärartikeln <a href="https://gotafasadvard.se/blogg/vastsvenska-tak-och-fasadrapporten-2026/">Västsvenska tak- och fasadrapporten 2026</a>. Hämta rådata fritt som <a href="https://github.com/gotafasadvard/vastsvenska-tak-och-fasadrapporten-2026/blob/main/data/scb_2025_smahus_brf_26_kommuner.csv">CSV</a> eller <a href="https://github.com/gotafasadvard/vastsvenska-tak-och-fasadrapporten-2026/blob/main/data/scb_2025_smahus_brf_26_kommuner.json">JSON</a>. Inför vårens budgetering delar vi även vår <a href="https://gotafasadvard.se/priser-rot-kalkylator/">öppna ROT-kalkylator på gotafasadvard.se</a> och ett utskriftsvänligt <a href="https://gotafasadvard.se/brf-takvard-fasadvard/#rondprotokoll">A4-rondprotokoll för BRF och samfälligheter</a>.</p>
     </div>
 
     <h2 id="scb-table-heading">Kommunöversikt enligt SCB 2025 och SMHI normalperiod 1991–2020</h2>
-    <p>De 26 kommunerna rymmer 319 698 småhus. Hela 143 005 av husen är byggda åren 1961–1990 (44,7 %), utöver 16 242 småhus i bostadsrättsform. Offentlig statistik visar ursprungligt byggår och anger inte vilka fastighetsägare som redan har lagt nytt tak eller målat om fasaden.</p>
+    <p>De 26 kommunerna rymmer 319 698 småhus. Hela 143 005 av husen är byggda åren 1961–1990 (44,7 %) och 16 242 av kommunernas småhus ligger i bostadsrättsform. Offentlig statistik visar ursprungligt byggår och anger inte vilka fastighetsägare som redan har lagt nytt tak eller målat om fasaden.</p>
     <div class="table-wrap" role="region" aria-labelledby="scb-table-heading" tabindex="0">
       <table>
         <thead>
